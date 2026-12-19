@@ -41,6 +41,13 @@ build/Release
 node_modules/
 jspm_packages/
 
+# Playwright artifacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+screenshots/
+
 # Snowpack dependency directory (https://snowpack.dev/)
 web_modules/
 

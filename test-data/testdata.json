@@ -1,0 +1,91 @@
+{
+  "users": {
+    "seeded": {
+      "name": "Aryan Sharma",
+      "email": "demo@techzone.in",
+      "password": "Password@123"
+    },
+    "newUser": {
+      "name": "Priya Verma",
+      "email": "priya.bca@techzone.in",
+      "password": "SecurePass@99"
+    },
+    "invalidLogin": {
+      "email": "wrong@techzone.in",
+      "password": "BadPassword1"
+    }
+  },
+  "search": {
+    "matchingTerm": "AeroBook",
+    "expectedProductId": "prod-1",
+    "nonMatchingTerm": "QuantumToaster999"
+  },
+  "filters": {
+    "category": "Laptops",
+    "brand": "NovaTech",
+    "ram": "16GB",
+    "maxPrice": "80000",
+    "expectedProductId": "prod-1"
+  },
+  "products": {
+    "inStockLaptop": {
+      "id": "prod-1",
+      "name": "AeroBook Pro 14",
+      "price": 74999,
+      "stock": 8
+    },
+    "lowStockLaptop": {
+      "id": "prod-2",
+      "name": "StrideBook Air 13",
+      "price": 58999,
+      "stock": 2
+    },
+    "inStockPhone": {
+      "id": "prod-4",
+      "name": "PixelWave X5 Pro",
+      "price": 54999,
+      "stock": 10
+    },
+    "outOfStockPhone": {
+      "id": "prod-6",
+      "name": "Helios Fold Ultra",
+      "stock": 0
+    },
+    "inStockHeadphones": {
+      "id": "prod-7",
+      "name": "SonicPulse ANC 700",
+      "price": 14999,
+      "stock": 6
+    }
+  },
+  "boundaryQuantities": {
+    "zero": "0",
+    "negative": "-2",
+    "exceedsLowStock": "5"
+  },
+  "checkout": {
+    "valid": {
+      "name": "Aryan Sharma",
+      "email": "demo@techzone.in",
+      "phone": "9876543210",
+      "city": "Pune",
+      "address": "Flat 402, FC Road, Shivajinagar",
+      "postal": "411004",
+      "card": "4111 1111 1111 1111",
+      "expiry": "08/29",
+      "cvv": "123"
+    },
+    "invalid": {
+      "name": "A",
+      "email": "not-an-email",
+      "phone": "12345",
+      "city": "",
+      "address": "Hi",
+      "postal": "41",
+      "card": "41112222",
+      "expiry": "15/99",
+      "cvv": "1"
+    }
+  },
+  "taxRate": 0.18
+}

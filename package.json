@@ -1,0 +1,27 @@
+{
+  "name": "techzone-playwright-automation",
+  "version": "1.0.0",
+  "description": "TechZone – Electronics E-commerce Website UI Automation Testing Using Playwright (BCA College Project)",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "keywords": [
+    "playwright",
+    "automation-testing",
+    "e2e",
+    "pom",
+    "ecommerce",
+    "bca-project"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.51.0"
+  }
+}

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechZone – Modern Electronics Store</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <!-- Persistent Navbar -->
+  <header class="navbar" data-testid="navbar">
+    <div class="container navbar-inner">
+      <button type="button" class="brand" data-view="shop" data-testid="brand-logo" aria-label="TechZone Home">
+        <span class="brand-mark">TZ</span>
+        <span>
+          TechZone
+          <span class="brand-sub">Electronics Store</span>
+        </span>
+      </button>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <button type="button" class="nav-btn active" data-view="shop" data-testid="nav-shop">Shop</button>
+        <button type="button" class="nav-btn" data-view="wishlist" data-testid="nav-wishlist">
+          Wishlist
+          <span class="count-badge" id="wishlist-count" data-testid="wishlist-count">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="orders" data-testid="nav-orders">Order History</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle-btn"
+          data-testid="theme-toggle"
+          aria-label="Switch to light theme"
+        >
+          <span id="theme-icon" aria-hidden="true">☀</span>
+          <span id="theme-label">Light</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="open-cart-btn" data-testid="open-cart-btn" aria-label="Open shopping cart">
+          <span aria-hidden="true">🛒</span>
+          <span>Cart</span>
+          <span class="count-badge" id="cart-count" data-testid="cart-count">0</span>
+        </button>
+
+        <div id="auth-guest-area">
+          <button type="button" class="btn btn-primary btn-sm" id="open-auth-btn" data-testid="open-auth-btn">
+            Sign In
+          </button>
+        </div>
+
+        <div id="auth-user-area" class="hidden" style="display:flex; align-items:center; gap:0.5rem;">
+          <div class="user-pill" data-testid="logged-in-user">
+            <span class="user-avatar" id="nav-user-avatar">A</span>
+            <span id="nav-user-name">User</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="logout-btn" data-testid="logout-btn">
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== SHOP VIEW ==================== -->
+    <section id="view-shop" class="view-section" data-testid="view-shop">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">⚡ Next-Gen Tech Demo Store</span>
+          <h1>Precision Electronics, Built for Speed &amp; Testing.</h1>
+          <p>
+            Explore laptops, smartphones, headphones, and accessories with live spec filters,
+            side-by-side comparison, wishlist sync, and instant cart validation.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <strong id="stat-total-products">12</strong>
+            <span>Products</span>
+          </div>
+          <div class="stat-card">
+            <strong>18%</strong>
+            <span>Live GST</span>
+          </div>
+          <div class="stat-card">
+            <strong>2</strong>
+            <span>Browsers Tested</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Spec-Based Filters -->
+      <div class="filters-panel" data-testid="filters-panel">
+        <div class="filters-grid">
+          <div class="filter-field">
+            <label for="search-input">Search Products</label>
+            <input
+              type="search"
+              id="search-input"
+              class="input"
+              data-testid="search-input"
+              placeholder="Search laptop, brand, RAM..."
+            />
+          </div>
+
+          <div class="filter-field">
+            <label for="filter-category">Category</label>
+            <select id="filter-category" class="select" data-testid="filter-category">
+              <option value="all">All Categories</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="filter-brand">Brand</label>
+            <select id="filter-brand" class="select" data-testid="filter-brand">
+              <option value="all">All Brands</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="filter-ram">RAM Spec</label>
+            <select id="filter-ram" class="select" data-testid="filter-ram">
+              <option value="all">Any RAM</option>
+              <option value="8GB">8GB</option>
+              <option value="16GB">16GB</option>
+              <option value="32GB">32GB</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <div class="price-row">
+              <label for="filter-price">Max Price</label>
+              <span class="price-readout" id="price-readout" data-testid="price-readout">₹1,25,000</span>
+            </div>
+            <input
+              type="range"
+              id="filter-price"
+              data-testid="filter-price"
+              min="5000"
+              max="125000"
+              step="5000"
+              value="125000"
+            />
+          </div>
+
+          <div class="filter-field">
+            <label for="filter-sort">Sort By</label>
+            <select id="filter-sort" class="select" data-testid="filter-sort">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Top Rated</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-bar">
+        <span>Showing <strong id="results-count" data-testid="results-count">12</strong> products</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="reset-filters-btn" data-testid="reset-filters-btn">
+          Reset Filters
+        </button>
+      </div>
+
+      <div class="product-grid" id="product-grid" data-testid="product-grid"></div>
+
+      <div class="empty-state hidden" id="catalog-empty" data-testid="catalog-empty">
+        <h3>No matching products found</h3>
+        <p>Try adjusting your search query, RAM filter, brand, or maximum price range.</p>
+        <button type="button" class="btn btn-primary btn-sm" id="empty-reset-btn" data-testid="empty-reset-btn">
+          Show All Products
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== WISHLIST VIEW ==================== -->
+    <section id="view-wishlist" class="view-section hidden" data-testid="view-wishlist">
+      <div class="page-header">
+        <div>
+          <h2>Your Wishlist</h2>
+          <p>Save your favorite electronics and move them to your cart anytime.</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" data-view="shop">Back to Shop</button>
+      </div>
+
+      <div class="product-grid" id="wishlist-grid" data-testid="wishlist-grid"></div>
+
+      <div class="empty-state hidden" id="wishlist-empty" data-testid="wishlist-empty">
+        <h3>Your wishlist is empty</h3>
+        <p>Tap the heart icon on any product card to save it here for later.</p>
+        <button type="button" class="btn btn-primary btn-sm" data-view="shop">Explore Products</button>
+      </div>
+    </section>
+
+    <!-- ==================== CHECKOUT VIEW ==================== -->
+    <section id="view-checkout" class="view-section hidden" data-testid="view-checkout">
+      <div class="page-header">
+        <div>
+          <h2>Secure Demo Checkout</h2>
+          <p>Use dummy shipping and payment details to complete your simulated order.</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="back-to-shop-from-checkout">Back to Shop</button>
+      </div>
+
+      <div class="empty-state hidden" id="checkout-empty-state" data-testid="checkout-empty-state">
+        <h3>No items ready for checkout</h3>
+        <p>Add at least one product to your shopping cart before proceeding to checkout.</p>
+        <button type="button" class="btn btn-primary btn-sm" data-view="shop">Browse Electronics</button>
+      </div>
+
+      <div class="checkout-layout" id="checkout-layout">
+        <div class="panel">
+          <div id="checkout-alert" class="alert-banner error hidden" data-testid="checkout-alert" role="alert"></div>
+
+          <form id="checkout-form" novalidate data-testid="checkout-form">
+            <h3 class="form-section-title">Shipping Information</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="checkout-name">Full Name</label>
+                <input id="checkout-name" class="input" data-testid="checkout-name" type="text" placeholder="e.g. Aryan Sharma" />
+                <span class="field-error" id="checkout-name-error" data-testid="checkout-name-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="checkout-email">Email Address</label>
+                <input id="checkout-email" class="input" data-testid="checkout-email" type="email" placeholder="you@example.com" />
+                <span class="field-error" id="checkout-email-error" data-testid="checkout-email-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="checkout-phone">Phone Number (10 digits)</label>
+                <input id="checkout-phone" class="input" data-testid="checkout-phone" type="tel" placeholder="9876543210" />
+                <span class="field-error" id="checkout-phone-error" data-testid="checkout-phone-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="checkout-city">City</label>
+                <input id="checkout-city" class="input" data-testid="checkout-city" type="text" placeholder="e.g. Pune" />
+                <span class="field-error" id="checkout-city-error" data-testid="checkout-city-error"></span>
+              </div>
+
+              <div class="form-group full">
+                <label for="checkout-address">Street Address</label>
+                <input id="checkout-address" class="input" data-testid="checkout-address" type="text" placeholder="Flat 101, MG Road" />
+                <span class="field-error" id="checkout-address-error" data-testid="checkout-address-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="checkout-postal">PIN Code (6 digits)</label>
+                <input id="checkout-postal" class="input" data-testid="checkout-postal" type="text" placeholder="411001" />
+                <span class="field-error" id="checkout-postal-error" data-testid="checkout-postal-error"></span>
+              </div>
+            </div>
+
+            <h3 class="form-section-title">Dummy Payment Details</h3>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="checkout-card">Card Number (16 digits)</label>
+                <input id="checkout-card" class="input" data-testid="checkout-card" type="text" placeholder="4111 1111 1111 1111" />
+                <span class="field-error" id="checkout-card-error" data-testid="checkout-card-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="checkout-expiry">Expiry (MM/YY)</label>
+                <input id="checkout-expiry" class="input" data-testid="checkout-expiry" type="text" placeholder="08/29" />
+                <span class="field-error" id="checkout-expiry-error" data-testid="checkout-expiry-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="checkout-cvv">CVV</label>
+                <input id="checkout-cvv" class="input" data-testid="checkout-cvv" type="password" placeholder="123" />
+                <span class="field-error" id="checkout-cvv-error" data-testid="checkout-cvv-error"></span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="place-order-btn" data-testid="place-order-btn" style="margin-top: 1.25rem;">
+              Place Demo Order
+            </button>
+          </form>
+        </div>
+
+        <aside class="panel" data-testid="checkout-summary">
+          <h3 class="form-section-title">Order Summary</h3>
+          <div id="checkout-items-list"></div>
+          <div class="summary-row" style="margin-top: 0.75rem;">
+            <span>Subtotal</span>
+            <strong id="checkout-subtotal" data-testid="checkout-subtotal">₹0</strong>
+          </div>
+          <div class="summary-row">
+            <span>GST (18%)</span>
+            <strong id="checkout-tax" data-testid="checkout-tax">₹0</strong>
+          </div>
+          <div class="summary-row total">
+            <span>Grand Total</span>
+            <span id="checkout-total" data-testid="checkout-total">₹0</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== ORDER CONFIRMATION VIEW ==================== -->
+    <section id="view-confirmation" class="view-section hidden" data-testid="view-confirmation">
+      <div class="panel confirmation-card">
+        <div id="confirmation-details"></div>
+        <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="confirm-view-orders-btn" data-testid="confirm-view-orders-btn">
+            View Order History
+          </button>
+          <button type="button" class="btn btn-secondary" id="confirm-continue-btn" data-testid="confirm-continue-btn">
+            Continue Shopping
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ORDER HISTORY VIEW ==================== -->
+    <section id="view-orders" class="view-section hidden" data-testid="view-orders">
+      <div class="page-header">
+        <div>
+          <h2>Order History</h2>
+          <p>All completed TechZone demo orders saved locally in your browser.</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="orders-shop-btn">Back to Shop</button>
+      </div>
+
+      <div class="order-list" id="orders-list" data-testid="orders-list"></div>
+
+      <div class="empty-state hidden" id="orders-empty" data-testid="orders-empty">
+        <h3>No orders placed yet</h3>
+        <p>Complete a demo checkout to see your confirmed order history here.</p>
+        <button type="button" class="btn btn-primary btn-sm" data-view="shop">Start Shopping</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>TechZone</strong> — BCA College UI Automation Project (Playwright + JS)</span>
+      <span>Demo storefront using localStorage &amp; inline SVG assets • Zero backend required</span>
+    </div>
+  </footer>
+
+  <!-- Floating Compare Bar -->
+  <div class="compare-bar hidden" id="compare-bar" data-testid="compare-bar">
+    <span><strong id="compare-count" data-testid="compare-count">0</strong> selected to compare</span>
+    <button type="button" class="btn btn-primary btn-sm" id="open-compare-btn" data-testid="open-compare-btn">
+      Compare Now
+    </button>
+    <button type="button" class="btn btn-secondary btn-sm" id="clear-compare-btn" data-testid="clear-compare-btn">
+      Clear
+    </button>
+  </div>
+
+  <!-- Shared Overlay Backdrop -->
+  <div class="backdrop hidden" id="overlay-backdrop"></div>
+
+  <!-- Slide-out Shopping Cart Drawer -->
+  <aside class="drawer" id="cart-drawer" data-testid="cart-drawer" aria-hidden="true" aria-label="Shopping Cart">
+    <div class="drawer-header">
+      <h3>Shopping Cart</h3>
+      <button type="button" class="close-btn" id="close-cart-btn" data-testid="close-cart-btn" aria-label="Close cart">×</button>
+    </div>
+    <div class="drawer-body" id="cart-drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <strong id="cart-subtotal" data-testid="cart-subtotal">₹0</strong>
+      </div>
+      <div class="summary-row">
+        <span>GST (18%)</span>
+        <strong id="cart-tax" data-testid="cart-tax">₹0</strong>
+      </div>
+      <div class="summary-row total">
+        <span>Total</span>
+        <span id="cart-total" data-testid="cart-total">₹0</span>
+      </div>
+      <div class="drawer-actions">
+        <button type="button" class="btn btn-primary btn-block" id="proceed-checkout-btn" data-testid="proceed-checkout-btn" disabled>
+          Proceed to Checkout
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm btn-block" id="clear-cart-btn" data-testid="clear-cart-btn" disabled>
+          Clear Cart
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Auth Modal (Login / Register) -->
+  <div class="modal" id="auth-modal" data-testid="auth-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="auth-modal-title">Sign In to TechZone</h3>
+        <button type="button" class="close-btn" id="close-auth-btn" data-testid="close-auth-btn" aria-label="Close sign in dialog">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="tab-switch">
+          <button type="button" class="tab-btn active" id="tab-login" data-testid="tab-login">Login</button>
+          <button type="button" class="tab-btn" id="tab-register" data-testid="tab-register">Register</button>
+        </div>
+
+        <div class="alert-banner info" style="font-weight: 500; font-size: 0.8rem;">
+          Demo Account: <strong>demo@techzone.in</strong> / <strong>Password@123</strong>
+        </div>
+
+        <div id="auth-alert" class="alert-banner error hidden" data-testid="auth-alert" role="alert"></div>
+
+        <!-- Login Form -->
+        <form id="login-form" novalidate data-testid="login-form">
+          <div class="form-group" style="margin-bottom: 0.85rem;">
+            <label for="login-email">Email</label>
+            <input id="login-email" class="input" data-testid="login-email" type="email" placeholder="demo@techzone.in" />
+            <span class="field-error" id="login-email-error" data-testid="login-email-error"></span>
+          </div>
+          <div class="form-group" style="margin-bottom: 1.05rem;">
+            <label for="login-password">Password</label>
+            <input id="login-password" class="input" data-testid="login-password" type="password" placeholder="••••••••" />
+            <span class="field-error" id="login-password-error" data-testid="login-password-error"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" data-testid="login-submit">Sign In</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="hidden" novalidate data-testid="register-form">
+          <div class="form-group" style="margin-bottom: 0.75rem;">
+            <label for="register-name">Full Name</label>
+            <input id="register-name" class="input" data-testid="register-name" type="text" placeholder="Your Name" />
+            <span class="field-error" id="register-name-error" data-testid="register-name-error"></span>
+          </div>
+          <div class="form-group" style="margin-bottom: 0.75rem;">
+            <label for="register-email">Email</label>
+            <input id="register-email" class="input" data-testid="register-email" type="email" placeholder="student@techzone.in" />
+            <span class="field-error" id="register-email-error" data-testid="register-email-error"></span>
+          </div>
+          <div class="form-group" style="margin-bottom: 0.75rem;">
+            <label for="register-password">Password (min 6 chars)</label>
+            <input id="register-password" class="input" data-testid="register-password" type="password" placeholder="Create password" />
+            <span class="field-error" id="register-password-error" data-testid="register-password-error"></span>
+          </div>
+          <div class="form-group" style="margin-bottom: 1.05rem;">
+            <label for="register-confirm">Confirm Password</label>
+            <input id="register-confirm" class="input" data-testid="register-confirm" type="password" placeholder="Re-enter password" />
+            <span class="field-error" id="register-confirm-error" data-testid="register-confirm-error"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" data-testid="register-submit">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Comparison Modal -->
+  <div class="modal" id="compare-modal" data-testid="compare-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h3 id="compare-modal-title">Product Specification Comparison</h3>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+          <button type="button" class="btn btn-secondary btn-sm" id="compare-modal-clear-btn" data-testid="compare-modal-clear-btn">Clear All</button>
+          <button type="button" class="close-btn" id="close-compare-btn" data-testid="close-compare-btn" aria-label="Close comparison dialog">×</button>
+        </div>
+      </div>
+      <div class="modal-body" id="compare-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
